@@ -1,11 +1,16 @@
 // @packages
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { useState } from "react";
 
 // @scripts
 import { RISK_LEVELS } from "../../api/schemas";
+import { useIsPhone } from "../../hooks/useIsPhone";
 import { RISK_COLORS, RISK_LABELS, UNKNOWN_RISK_COLOR } from "../../theme";
 
 function Swatch({
@@ -30,6 +35,10 @@ function Swatch({
 }
 
 export function RiskLegend({ gapsMiles }: { gapsMiles: number[] | null }) {
+  const isPhone = useIsPhone();
+  const [unfolded, setUnfolded] = useState(false);
+  const open = !isPhone || unfolded;
+
   return (
     <Paper
       elevation={2}
@@ -43,36 +52,58 @@ export function RiskLegend({ gapsMiles }: { gapsMiles: number[] | null }) {
         maxWidth: 180,
       }}
     >
-      <Typography
-        variant="caption"
-        sx={{ fontWeight: 700, display: "block", mb: 0.5 }}
-      >
-        Weather risk
-      </Typography>
-      <Stack spacing={0.25}>
-        {RISK_LEVELS.map((level) => (
-          <Stack
-            key={level}
-            direction="row"
-            spacing={1}
-            sx={{ alignItems: "center" }}
-          >
-            <Swatch color={RISK_COLORS[level]} />
-            <Typography variant="caption">{RISK_LABELS[level]}</Typography>
-          </Stack>
-        ))}
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Swatch color={UNKNOWN_RISK_COLOR} hollow />
-          <Typography variant="caption">No data</Typography>
-        </Stack>
-      </Stack>
-      {gapsMiles !== null && gapsMiles.length > 0 && (
+      {isPhone ? (
+        <ButtonBase
+          onClick={() => setUnfolded(!unfolded)}
+          aria-expanded={unfolded}
+          aria-controls="risk-legend-levels"
+          sx={{ gap: 0.5, mb: open ? 0.5 : 0, borderRadius: 1 }}
+        >
+          <Typography variant="caption" sx={{ fontWeight: 700 }}>
+            {unfolded ? "Weather risk" : "Risk"}
+          </Typography>
+          {unfolded ? (
+            <ExpandLessIcon fontSize="small" />
+          ) : (
+            <ExpandMoreIcon fontSize="small" />
+          )}
+        </ButtonBase>
+      ) : (
         <Typography
           variant="caption"
-          sx={{ display: "block", mt: 0.75, color: "text.secondary" }}
+          sx={{ fontWeight: 700, display: "block", mb: 0.5 }}
         >
-          Weather sampled every {gapsMiles.join(", ")} mi in turn
+          Weather risk
         </Typography>
+      )}
+      {open && (
+        <Box id="risk-legend-levels">
+          <Stack spacing={0.25}>
+            {RISK_LEVELS.map((level) => (
+              <Stack
+                key={level}
+                direction="row"
+                spacing={1}
+                sx={{ alignItems: "center" }}
+              >
+                <Swatch color={RISK_COLORS[level]} />
+                <Typography variant="caption">{RISK_LABELS[level]}</Typography>
+              </Stack>
+            ))}
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+              <Swatch color={UNKNOWN_RISK_COLOR} hollow />
+              <Typography variant="caption">No data</Typography>
+            </Stack>
+          </Stack>
+          {gapsMiles !== null && gapsMiles.length > 0 && (
+            <Typography
+              variant="caption"
+              sx={{ display: "block", mt: 0.75, color: "text.secondary" }}
+            >
+              Weather sampled every {gapsMiles.join(", ")} mi in turn
+            </Typography>
+          )}
+        </Box>
       )}
     </Paper>
   );

@@ -11,6 +11,7 @@ import {
 
 // @scripts
 import type { TripPlan } from "../../api/schemas";
+import { useIsPhone } from "../../hooks/useIsPhone";
 
 // @components
 import { CHECKPOINT_LAYER_ID, CheckpointLayer } from "./CheckpointLayer";
@@ -22,6 +23,9 @@ import { ROUTE_HIT_LAYER_ID, RouteLayers } from "./RouteLayers";
 
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
 const USA_VIEW = { longitude: -98.5, latitude: 39.5, zoom: 3.6 };
+const FIT_PADDING = { top: 60, bottom: 60, left: 60, right: 60 };
+// On phones the closed bottom sheet covers the foot of the map.
+const PHONE_FIT_PADDING = { top: 80, bottom: 110, left: 30, right: 30 };
 
 type Props = {
   plan: TripPlan | null;
@@ -37,6 +41,7 @@ export function RouteMap({
   hour,
 }: Props) {
   const mapRef = useRef<MapRef>(null);
+  const isPhone = useIsPhone();
   const [loaded, setLoaded] = useState(false);
   const [cursor, setCursor] = useState("");
   const [popupCheckpointId, setPopupCheckpointId] = useState<string | null>(
@@ -64,14 +69,17 @@ export function RouteMap({
         north = Math.max(north, lat);
       }
     }
+    // The forecast slider appears with the first plan and shrinks the map;
+    // measure the container again so the fit uses its current size.
+    mapRef.current?.resize();
     mapRef.current?.fitBounds(
       [
         [west, south],
         [east, north],
       ],
-      { padding: { top: 60, bottom: 60, left: 60, right: 60 }, duration: 800 },
+      { padding: isPhone ? PHONE_FIT_PADDING : FIT_PADDING, duration: 800 },
     );
-  }, [plan, loaded]);
+  }, [plan, loaded, isPhone]);
 
   const handleClick = (event: MapLayerMouseEvent) => {
     const feature = event.features?.[0];

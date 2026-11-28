@@ -12,6 +12,7 @@ import { useState } from "react";
 // @components
 import { ErrorAlert } from "./components/ErrorAlert";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { BottomSheet } from "./components/layout/BottomSheet";
 import { LoadingOverlay } from "./components/LoadingOverlay";
 import { RouteMap } from "./components/map/RouteMap";
 import { RouteCardList } from "./components/routes/RouteCardList";
@@ -21,12 +22,15 @@ import { TripForm } from "./components/trip-form/TripForm";
 
 // @scripts
 import type { TripPlan } from "./api/schemas";
+import { useIsPhone } from "./hooks/useIsPhone";
 import { usePlanTrip } from "./hooks/usePlanTrip";
 
 const PANEL_WIDTH = 400;
+const PANEL_ID = "trip-panel";
 
 function App() {
   const { plan, isLoading, error, submit, retry } = usePlanTrip();
+  const isPhone = useIsPhone();
 
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [hour, setHour] = useState(0);
@@ -39,69 +43,101 @@ function App() {
       plan?.recommended_route_id ?? plan?.routes[0]?.id ?? null,
     );
     setHour(0);
+    if (plan && isPhone) setPanelOpen(false);
+  }
+
+  const [layoutIsPhone, setLayoutIsPhone] = useState(isPhone);
+  if (isPhone !== layoutIsPhone) {
+    setLayoutIsPhone(isPhone);
+    setPanelOpen(true);
+  }
+
+  const [shownError, setShownError] = useState(error);
+  if (error !== shownError) {
+    setShownError(error);
+    if (error) setPanelOpen(true);
+  }
+
+  const panelContent = (
+    <Stack spacing={2}>
+      <Paper variant="outlined" sx={{ p: 2 }}>
+        <TripForm
+          onSubmit={submit}
+          isLoading={isLoading}
+          serverFieldErrors={error?.fieldErrors}
+        />
+      </Paper>
+
+      {error && !isLoading && (
+        <ErrorAlert
+          message={error.message}
+          onRetry={error.retryable ? retry : null}
+          retrying={isLoading}
+        />
+      )}
+
+      {plan && (
+        <>
+          <WarningBanner warnings={plan.warnings} />
+          <RouteCardList
+            plan={plan}
+            selectedRouteId={selectedRouteId}
+            onSelectRoute={setSelectedRouteId}
+          />
+        </>
+      )}
+    </Stack>
+  );
+
+  const selectedRoute = plan?.routes.find(
+    (route) => route.id === selectedRouteId,
+  );
+  let sheetTitle = "Plan a trip";
+  let sheetSubtitle: string | undefined;
+  if (panelOpen) {
+    sheetTitle = "Safe route planner";
+  } else if (selectedRoute) {
+    sheetTitle = selectedRoute.name;
+    if (selectedRoute.id === plan?.recommended_route_id) {
+      sheetTitle += " · Recommended";
+    }
+    sheetSubtitle = "Tap to change trip or route";
   }
 
   return (
     <Box
       sx={{
         display: "flex",
-        flexDirection: { xs: "column", md: "row" },
-        height: { md: "100dvh" },
-        minHeight: "100dvh",
+        height: "100dvh",
+        overflow: "hidden",
       }}
     >
-      <Box
-        component="aside"
-        id="trip-panel"
-        sx={{
-          display: panelOpen ? "block" : "none",
-          width: { md: PANEL_WIDTH },
-          flexShrink: 0,
-          overflowY: { md: "auto" },
-          borderRight: { md: 1 },
-          borderBottom: { xs: 1, md: 0 },
-          borderColor: "divider",
-          bgcolor: "background.default",
-          p: 2,
-        }}
-      >
-        <Stack spacing={2}>
-          <Typography variant="h1">Safe route planner</Typography>
-
-          <Paper variant="outlined" sx={{ p: 2 }}>
-            <TripForm
-              onSubmit={submit}
-              isLoading={isLoading}
-              serverFieldErrors={error?.fieldErrors}
-            />
-          </Paper>
-
-          {error && !isLoading && (
-            <ErrorAlert
-              message={error.message}
-              onRetry={error.retryable ? retry : null}
-              retrying={isLoading}
-            />
-          )}
-
-          {plan && (
-            <>
-              <WarningBanner warnings={plan.warnings} />
-              <RouteCardList
-                plan={plan}
-                selectedRouteId={selectedRouteId}
-                onSelectRoute={setSelectedRouteId}
-              />
-            </>
-          )}
-        </Stack>
-      </Box>
+      {!isPhone && (
+        <Box
+          component="aside"
+          id={PANEL_ID}
+          sx={{
+            display: panelOpen ? "block" : "none",
+            width: PANEL_WIDTH,
+            flexShrink: 0,
+            overflowY: "auto",
+            borderRight: 1,
+            borderColor: "divider",
+            bgcolor: "background.default",
+            p: 2,
+          }}
+        >
+          <Stack spacing={2}>
+            <Typography variant="h1">Safe route planner</Typography>
+            {panelContent}
+          </Stack>
+        </Box>
+      )}
 
       <Box
         component="main"
         sx={{
-          flex: { xs: "none", md: 1 },
-          height: { xs: panelOpen ? "85dvh" : "100dvh", md: "auto" },
+          flex: 1,
           minWidth: 0,
           display: "flex",
           flexDirection: "column",
@@ -117,38 +153,40 @@ function App() {
             />
           </ErrorBoundary>
 
-          <Tooltip
-            title={panelOpen ? "Hide panel" : "Show panel"}
-            placement="right"
-          >
-            <ButtonBase
-              onClick={() => setPanelOpen(!panelOpen)}
-              aria-label={panelOpen ? "Hide panel" : "Show panel"}
-              aria-expanded={panelOpen}
-              aria-controls="trip-panel"
-              sx={{
-                position: "absolute",
-                left: 0,
-                top: "50%",
-                transform: "translateY(-50%)",
-                zIndex: 6,
-                width: 24,
-                height: 56,
-                bgcolor: "background.paper",
-                borderRadius: "0 8px 8px 0",
-                boxShadow: 2,
-                "&:hover": { bgcolor: "grey.100" },
-              }}
+          {!isPhone && (
+            <Tooltip
+              title={panelOpen ? "Hide panel" : "Show panel"}
+              placement="right"
             >
-              {panelOpen ? (
-                <ChevronLeftIcon fontSize="small" />
-              ) : (
-                <ChevronRightIcon fontSize="small" />
-              )}
-            </ButtonBase>
-          </Tooltip>
+              <ButtonBase
+                onClick={() => setPanelOpen(!panelOpen)}
+                aria-label={panelOpen ? "Hide panel" : "Show panel"}
+                aria-expanded={panelOpen}
+                aria-controls={PANEL_ID}
+                sx={{
+                  position: "absolute",
+                  left: 0,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  zIndex: 6,
+                  width: 24,
+                  height: 56,
+                  bgcolor: "background.paper",
+                  borderRadius: "0 8px 8px 0",
+                  boxShadow: 2,
+                  "&:hover": { bgcolor: "grey.100" },
+                }}
+              >
+                {panelOpen ? (
+                  <ChevronLeftIcon fontSize="small" />
+                ) : (
+                  <ChevronRightIcon fontSize="small" />
+                )}
+              </ButtonBase>
+            </Tooltip>
+          )}
 
-          {!plan && !isLoading && (
+          {!isPhone && !plan && !isLoading && (
             <Paper
               elevation={2}
               sx={{
@@ -169,6 +207,18 @@ function App() {
           )}
           {isLoading && (
             <LoadingOverlay message="Checking weather along your routes…" />
+          )}
+
+          {isPhone && (
+            <BottomSheet
+              id={PANEL_ID}
+              open={panelOpen}
+              onToggle={() => setPanelOpen(!panelOpen)}
+              title={sheetTitle}
+              subtitle={sheetSubtitle}
+            >
+              {panelContent}
+            </BottomSheet>
           )}
         </Box>
 
