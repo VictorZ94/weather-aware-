@@ -6,12 +6,14 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { queryClient } from "./api/queryClient";
+
+// @scripts
 import App from "./App.tsx";
 import { UnitsProvider } from "./context/UnitsProvider";
 import "./index.css";
 import { theme } from "./theme";
 import "./utils/dayjs";
+import { queryClient } from "./utils/queryClient.ts";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

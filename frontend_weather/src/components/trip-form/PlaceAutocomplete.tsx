@@ -5,11 +5,11 @@ import TextField from "@mui/material/TextField";
 import { useState, type Ref } from "react";
 
 // @scripts
-import type { Place } from "../../api/schemas";
 import {
   MIN_SUGGEST_CHARS,
   usePlaceSuggestions,
 } from "../../hooks/usePlaceSuggestions";
+import type { Place } from "../../utils/schemas";
 
 type Props = {
   label: string;

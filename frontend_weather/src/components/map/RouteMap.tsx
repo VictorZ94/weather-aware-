@@ -10,8 +10,8 @@ import {
 } from "react-map-gl/maplibre";
 
 // @scripts
-import type { TripPlan } from "../../api/schemas";
 import { useIsPhone } from "../../hooks/useIsPhone";
+import type { TripPlan } from "../../utils/schemas";
 
 // @components
 import { CHECKPOINT_LAYER_ID, CheckpointLayer } from "./CheckpointLayer";

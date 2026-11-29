@@ -3,7 +3,7 @@ import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 
 // @scripts
-import type { TripWarning } from "../../api/schemas";
+import type { TripWarning } from "../../utils/schemas";
 
 const SEVERITY: Partial<Record<TripWarning["code"], "error" | "info">> = {
   no_travel_all_routes: "error",

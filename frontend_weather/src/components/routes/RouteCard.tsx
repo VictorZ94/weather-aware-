@@ -8,13 +8,13 @@ import Typography from "@mui/material/Typography";
 import { useEffect, useRef } from "react";
 
 // @scripts
-import { RISK_LEVELS, type Route } from "../../api/schemas";
 import { RISK_COLORS, RISK_LABELS, UNKNOWN_RISK_COLOR } from "../../theme";
 import {
   formatDuration,
   formatLocalTime,
   formatMiles,
 } from "../../utils/format";
+import { RISK_LEVELS, type Route } from "../../utils/schemas";
 import { RecommendationBadge } from "./RecommendationBadge";
 import { RiskMilesBar } from "./RiskMilesBar";
 

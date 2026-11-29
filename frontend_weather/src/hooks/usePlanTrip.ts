@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ApiError } from "../api/client";
-import type { TripPlan, TripPlanRequest } from "../api/schemas";
 import { planTrip } from "../api/trips";
+import type { TripPlan, TripPlanRequest } from "../utils/schemas";
 
 export function usePlanTrip() {
   const [request, setRequest] = useState<TripPlanRequest | null>(null);

@@ -2,7 +2,7 @@
 import { createTheme } from "@mui/material/styles";
 
 // @scripts
-import type { RiskLevel } from "./api/schemas";
+import type { RiskLevel } from "./utils/schemas";
 
 // Single source for risk colours: map, cards, miles bar and legend.
 export const RISK_COLORS: Record<RiskLevel, string> = {
