@@ -3,8 +3,8 @@ import { Layer, Source } from "react-map-gl/maplibre";
 
 // @scripts
 import type { FeatureCollection, LineString } from "geojson";
-import type { Route } from "../../api/schemas";
 import { ROUTE_COLORS } from "../../theme";
+import type { Route } from "../../utils/schemas";
 
 export const ROUTE_HIT_LAYER_ID = "routes-hit";
 

@@ -2,8 +2,8 @@
 import { z } from "zod";
 
 // @scripts
-import { placeSchema } from "../../api/schemas";
 import { dayjs, wallClockInZone, type Dayjs } from "../../utils/dayjs";
+import { placeSchema } from "../../utils/schemas";
 
 export const MAX_DAYS_AHEAD = 7;
 

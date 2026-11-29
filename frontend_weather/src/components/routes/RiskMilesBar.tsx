@@ -4,9 +4,9 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 
 // @scripts
-import { RISK_LEVELS, type Route } from "../../api/schemas";
 import { RISK_COLORS, RISK_LABELS, UNKNOWN_RISK_COLOR } from "../../theme";
 import { formatMiles } from "../../utils/format";
+import { RISK_LEVELS, type Route } from "../../utils/schemas";
 
 export function RiskMilesBar({
   milesByLevel,

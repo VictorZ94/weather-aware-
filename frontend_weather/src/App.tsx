@@ -21,9 +21,9 @@ import { ForecastSlider } from "./components/timeline/ForecastSlider";
 import { TripForm } from "./components/trip-form/TripForm";
 
 // @scripts
-import type { TripPlan } from "./api/schemas";
 import { useIsPhone } from "./hooks/useIsPhone";
 import { usePlanTrip } from "./hooks/usePlanTrip";
+import type { TripPlan } from "./utils/schemas";
 
 const PANEL_WIDTH = 400;
 const PANEL_ID = "trip-panel";

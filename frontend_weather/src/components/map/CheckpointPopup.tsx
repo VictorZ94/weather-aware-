@@ -6,9 +6,9 @@ import Typography from "@mui/material/Typography";
 import { Popup } from "react-map-gl/maplibre";
 
 // @scripts
-import type { Checkpoint, RiskLevel } from "../../api/schemas";
 import { RISK_COLORS, RISK_LABELS, UNKNOWN_RISK_COLOR } from "../../theme";
 import { formatLocalTime, formatRain, formatSnow } from "../../utils/format";
+import type { Checkpoint, RiskLevel } from "../../utils/schemas";
 
 type Props = {
   checkpoint: Checkpoint;

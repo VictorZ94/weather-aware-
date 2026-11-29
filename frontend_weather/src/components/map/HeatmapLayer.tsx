@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import { Layer, Source } from "react-map-gl/maplibre";
 
 // @scripts
-import type { Heatmap } from "../../api/schemas";
 import { RISK_COLORS } from "../../theme";
+import type { Heatmap } from "../../utils/schemas";
 
 const MAX_LEVEL = 4;
 

@@ -12,9 +12,9 @@ import { PlaceAutocomplete } from "./PlaceAutocomplete";
 import { WeightField } from "./WeightField";
 
 // @scripts
-import type { TripPlanRequest } from "../../api/schemas";
 import { useUnits } from "../../context/UnitsContext";
 import { dayjs, wallClockInZone } from "../../utils/dayjs";
+import type { TripPlanRequest } from "../../utils/schemas";
 import { fromKg, toKg, type WeightUnit } from "../../utils/units";
 import {
   MAX_DAYS_AHEAD,

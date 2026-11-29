@@ -9,9 +9,9 @@ import Typography from "@mui/material/Typography";
 import { useState } from "react";
 
 // @scripts
-import { RISK_LEVELS } from "../../api/schemas";
 import { useIsPhone } from "../../hooks/useIsPhone";
 import { RISK_COLORS, RISK_LABELS, UNKNOWN_RISK_COLOR } from "../../theme";
+import { RISK_LEVELS } from "../../utils/schemas";
 
 function Swatch({
   color,

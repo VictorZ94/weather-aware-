@@ -1,16 +1,17 @@
 // @scripts
-import { apiRequest } from "./client";
+import { endpoints } from "../configuration/endponts";
 import {
   tripPlanSchema,
   type TripPlan,
   type TripPlanRequest,
-} from "./schemas";
+} from "../utils/schemas";
+import { apiRequest } from "./client";
 
 export function planTrip(
   request: TripPlanRequest,
   signal?: AbortSignal,
 ): Promise<TripPlan> {
-  return apiRequest("/trips/plan/", tripPlanSchema, {
+  return apiRequest(endpoints.trips.plan, tripPlanSchema, {
     method: "POST",
     data: request,
     signal,

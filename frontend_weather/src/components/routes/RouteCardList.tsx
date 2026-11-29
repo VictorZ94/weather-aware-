@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import { RouteCard } from "./RouteCard";
 
 // @scripts
-import type { TripPlan } from "../../api/schemas";
+import type { TripPlan } from "../../utils/schemas";
 
 type Props = {
   plan: TripPlan;

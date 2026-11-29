@@ -3,7 +3,7 @@ import axios, { type AxiosRequestConfig } from "axios";
 import type { z } from "zod";
 
 // @scripts
-import { apiErrorSchema } from "./schemas";
+import { apiErrorSchema } from "../utils/schemas";
 
 const TIMEOUT_MS = 60_000;
 

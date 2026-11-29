@@ -4,8 +4,8 @@ import type { ExpressionSpecification } from "maplibre-gl";
 import { Layer, Source } from "react-map-gl/maplibre";
 
 // @scripts
-import type { Route } from "../../api/schemas";
 import { RISK_COLORS, UNKNOWN_RISK_COLOR } from "../../theme";
+import type { Route } from "../../utils/schemas";
 
 export const CHECKPOINT_LAYER_ID = "checkpoints";
 
