@@ -10,7 +10,7 @@ import { useState } from "react";
 
 // @scripts
 import { useIsPhone } from "../../hooks/useIsPhone";
-import { RISK_COLORS, RISK_LABELS, UNKNOWN_RISK_COLOR } from "../../theme";
+import { RISK_COLORS, RISK_LABELS } from "../../theme";
 import { RISK_LEVELS } from "../../utils/schemas";
 
 function Swatch({
@@ -90,10 +90,6 @@ export function RiskLegend({ gapsMiles }: { gapsMiles: number[] | null }) {
                 <Typography variant="caption">{RISK_LABELS[level]}</Typography>
               </Stack>
             ))}
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Swatch color={UNKNOWN_RISK_COLOR} hollow />
-              <Typography variant="caption">No data</Typography>
-            </Stack>
           </Stack>
           {gapsMiles !== null && gapsMiles.length > 0 && (
             <Typography

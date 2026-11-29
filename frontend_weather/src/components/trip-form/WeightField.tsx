@@ -29,7 +29,7 @@ export function WeightField({
 }: Props) {
   return (
     <TextField
-      label="Cargo weight"
+      label="Load weight"
       value={value}
       onChange={(event) => onChange(event.target.value)}
       onBlur={onBlur}
@@ -51,7 +51,6 @@ export function WeightField({
                 slotProps={{ input: { "aria-label": "Weight unit" } }}
               >
                 <MenuItem value="lb">lb</MenuItem>
-                <MenuItem value="kg">kg</MenuItem>
               </Select>
             </InputAdornment>
           ),
