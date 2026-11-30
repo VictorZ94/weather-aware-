@@ -128,7 +128,7 @@ function App() {
           }}
         >
           <Stack spacing={2}>
-            <Typography variant="h1">Safe route planner</Typography>
+            <Typography variant="h1">Weather aware truck-routing</Typography>
             {panelContent}
           </Stack>
         </Box>
