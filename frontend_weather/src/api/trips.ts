@@ -1,5 +1,5 @@
 // @scripts
-import { endpoints } from "../configuration/endponts";
+import { endpoints } from "../configuration/endpoints";
 import {
   tripPlanSchema,
   type TripPlan,

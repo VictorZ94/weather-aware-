@@ -95,7 +95,7 @@ function App() {
   let sheetTitle = "Plan a trip";
   let sheetSubtitle: string | undefined;
   if (panelOpen) {
-    sheetTitle = "Safe route planner";
+    sheetTitle = "Weather aware truck-routing";
   } else if (selectedRoute) {
     sheetTitle = selectedRoute.name;
     if (selectedRoute.id === plan?.recommended_route_id) {

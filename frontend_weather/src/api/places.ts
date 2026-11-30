@@ -1,5 +1,5 @@
 // @scripts
-import { endpoints } from "../configuration/endponts";
+import { endpoints } from "../configuration/endpoints";
 import { suggestResponseSchema, type Place } from "../utils/schemas";
 import { apiRequest } from "./client";
 
