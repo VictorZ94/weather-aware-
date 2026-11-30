@@ -1,8 +1,8 @@
 export const endpoints = {
   places: {
-    suggest: "/places/suggest",
+    suggest: "/places/suggest/",
   },
   trips: {
-    plan: "/trips/plan",
+    plan: "/trips/plan/",
   },
 };
